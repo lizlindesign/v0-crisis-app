@@ -8,8 +8,8 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "ESC - Earthquake Safety",
-  description: "Earthquake safety and emergency response app",
+  title: "WeightIn - Weight Tracking with Friends",
+  description: "A weight tracking app for two friends losing weight together",
   generator: "v0.app",
   icons: {
     icon: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f5",
+  themeColor: "#F5F5F3",
   userScalable: false,
 }
 
@@ -41,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="en" className="bg-[#F5F5F3]">
+      <body className={`font-sans antialiased bg-[#F5F5F3]`}>
         {children}
         <Analytics />
       </body>
