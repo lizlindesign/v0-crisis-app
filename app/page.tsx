@@ -65,7 +65,7 @@ export default function WeightIn() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F3] flex flex-col" style={{ maxWidth: 390 }}>
+    <div className="min-h-screen bg-[#F5F5F3] flex flex-col max-w-md mx-auto">
       {/* Top Bar */}
       <header className="flex items-center justify-between px-5 pt-4 pb-2">
         <span className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">WEIGHTIN</span>
@@ -452,7 +452,7 @@ function GoalSetup({
   const preview = calculatePreview()
 
   return (
-    <div className="min-h-screen bg-[#F5F5F3] flex flex-col" style={{ maxWidth: 390 }}>
+    <div className="min-h-screen bg-[#F5F5F3] flex flex-col max-w-md mx-auto">
       {/* Top Bar */}
       <header className="flex items-center justify-between px-5 pt-4 pb-2">
         <button onClick={onBack} className="p-1">
