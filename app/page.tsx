@@ -33,7 +33,8 @@ type MainView = "progress" | "setup"
 
 export default function WeightIn() {
   const [activeTab, setActiveTab] = useState<TimeTab>("WEEK")
-  const [ghostVisible, setGhostVisible] = useState(true)
+  const [mineVisible, setMineVisible] = useState(true)
+  const [squadVisible, setSquadVisible] = useState(false)
   const [mainView, setMainView] = useState<MainView>("progress")
   const [roastTone, setRoastTone] = useState<RoastTone>("BLUNT")
   const [startingWeight, setStartingWeight] = useState("")
@@ -69,16 +70,30 @@ export default function WeightIn() {
       {/* Top Bar */}
       <header className="flex items-center justify-between px-5 pt-4 pb-2">
         <span className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">WEIGHTIN</span>
-        <button
-          onClick={() => setGhostVisible(!ghostVisible)}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-colors ${
-            ghostVisible
-              ? "bg-[#4A6FA5] text-white"
-              : "bg-white border border-[#E8E8E8] text-[#8A8A8A]"
-          }`}
-        >
-          <span>GHOST</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setMineVisible(!mineVisible)}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all ${
+              mineVisible
+                ? "bg-[#4A6FA5] text-white shadow-sm"
+                : "bg-white border border-[#E8E8E8] text-[#8A8A8A] hover:border-[#4A6FA5]/50"
+            }`}
+          >
+            <span className="text-sm">👤</span>
+            <span>MINE</span>
+          </button>
+          <button
+            onClick={() => setSquadVisible(!squadVisible)}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all ${
+              squadVisible
+                ? "bg-[#4A6FA5] text-white shadow-sm"
+                : "bg-white border border-[#E8E8E8] text-[#8A8A8A] hover:border-[#4A6FA5]/50"
+            }`}
+          >
+            <span className="text-sm">👥</span>
+            <span>SQUAD</span>
+          </button>
+        </div>
       </header>
 
       {/* Hero Section */}
@@ -119,10 +134,10 @@ export default function WeightIn() {
       {/* Tab Content */}
       <div className="flex-1 px-5 pb-4">
         {activeTab === "TODAY" && (
-          <TodayView progress={progress} ghostVisible={ghostVisible} />
+          <TodayView progress={progress} mineVisible={mineVisible} />
         )}
         {activeTab === "WEEK" && (
-          <WeekView data={weekData} ghostVisible={ghostVisible} />
+          <WeekView data={weekData} mineVisible={mineVisible} squadVisible={squadVisible} />
         )}
         {activeTab === "MONTH" && (
           <MonthView data={monthData} />
@@ -168,7 +183,7 @@ export default function WeightIn() {
 }
 
 // Today View Component
-function TodayView({ progress, ghostVisible }: { progress: number; ghostVisible: boolean }) {
+function TodayView({ progress, mineVisible }: { progress: number; mineVisible: boolean }) {
   const stepsProgress = 6240 / 8000
   const caloriesProgress = 340 / 450
 
@@ -203,11 +218,11 @@ function TodayView({ progress, ghostVisible }: { progress: number; ghostVisible:
         </div>
       </div>
 
-      {/* Ghost/Focus Ring indicator */}
+      {/* Mine/Focus Ring indicator */}
       <div className="flex justify-center mt-6">
-        {ghostVisible ? (
+        {mineVisible ? (
           <div className="w-16 h-16 rounded-full bg-[#4A6FA5]/10 flex items-center justify-center">
-            <span className="text-3xl">👻</span>
+            <span className="text-3xl">👤</span>
           </div>
         ) : (
           <div className="w-16 h-16 rounded-full border-2 border-[#4A6FA5]" />
@@ -218,16 +233,24 @@ function TodayView({ progress, ghostVisible }: { progress: number; ghostVisible:
 }
 
 // Week View Component
-function WeekView({ data, ghostVisible }: { data: number[]; ghostVisible: boolean }) {
+function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVisible: boolean; squadVisible: boolean }) {
   const days = ["M", "T", "W", "T", "F", "S", "S"]
-  const minVal = Math.min(...data) - 1
-  const maxVal = Math.max(...data) + 1
+  // Squad data (partner's weight trend - slightly different pattern)
+  const squadData = [173.8, 173.2, 173.5, 172.9, 173.1, 172.6, 172.3]
+  
+  const allData = [...data, ...squadData]
+  const minVal = Math.min(...allData) - 1
+  const maxVal = Math.max(...allData) + 1
   const goalLine = 169
 
   const normalize = (val: number) => ((val - minVal) / (maxVal - minVal)) * 140
 
   return (
     <div className="bg-white border border-[#E8E8E8] rounded-xl p-4">
+      <div className="flex items-center justify-between mb-3">
+        <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">THE TRAIL</p>
+      </div>
+      
       <div className="relative h-40">
         {/* Goal line */}
         <div 
@@ -237,34 +260,56 @@ function WeekView({ data, ghostVisible }: { data: number[]; ghostVisible: boolea
         
         {/* Chart */}
         <svg className="w-full h-40" viewBox="0 0 320 160" preserveAspectRatio="none">
-          {/* Trend line */}
-          <path
-            d={data.map((val, i) => {
-              const x = (i / (data.length - 1)) * 300 + 10
-              const y = 150 - normalize(val)
-              return `${i === 0 ? "M" : "L"} ${x} ${y}`
-            }).join(" ")}
-            fill="none"
-            stroke="#4A6FA5"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          {/* Squad trend line - shown only when squadVisible */}
+          {squadVisible && (
+            <path
+              d={squadData.map((val, i) => {
+                const x = (i / (squadData.length - 1)) * 300 + 10
+                const y = 150 - normalize(val)
+                return `${i === 0 ? "M" : "L"} ${x} ${y}`
+              }).join(" ")}
+              fill="none"
+              stroke="#4A6FA5"
+              strokeWidth="2"
+              strokeOpacity="0.4"
+              strokeDasharray="6 4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
           
-          {/* Data points */}
-          {data.map((val, i) => {
-            const x = (i / (data.length - 1)) * 300 + 10
-            const y = 150 - normalize(val)
-            return (
-              <circle
-                key={i}
-                cx={x}
-                cy={y}
-                r="4"
-                fill="#CCCCCC"
+          {/* Mine trend line - shown only when mineVisible */}
+          {mineVisible && (
+            <>
+              <path
+                d={data.map((val, i) => {
+                  const x = (i / (data.length - 1)) * 300 + 10
+                  const y = 150 - normalize(val)
+                  return `${i === 0 ? "M" : "L"} ${x} ${y}`
+                }).join(" ")}
+                fill="none"
+                stroke="#4A6FA5"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               />
-            )
-          })}
+              
+              {/* Data points for mine */}
+              {data.map((val, i) => {
+                const x = (i / (data.length - 1)) * 300 + 10
+                const y = 150 - normalize(val)
+                return (
+                  <circle
+                    key={i}
+                    cx={x}
+                    cy={y}
+                    r="4"
+                    fill="#CCCCCC"
+                  />
+                )
+              })}
+            </>
+          )}
         </svg>
       </div>
       
