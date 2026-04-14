@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { ChevronLeft } from "lucide-react"
+import { useState, useEffect } from "react"
+import { ChevronLeft, User, Users, Heart, Target, Flame } from "lucide-react"
 
 // Oracle message logic
 const getOracleMessage = (timeframe: string, progress: number): string => {
@@ -36,6 +36,7 @@ export default function WeightIn() {
   const [mineVisible, setMineVisible] = useState(true)
   const [squadVisible, setSquadVisible] = useState(false)
   const [mainView, setMainView] = useState<MainView>("progress")
+  const [todayLogged, setTodayLogged] = useState(true)
   const [roastTone, setRoastTone] = useState<RoastTone>("BLUNT")
   const [startingWeight, setStartingWeight] = useState("")
   const [goalWeight, setGoalWeight] = useState("")
@@ -70,30 +71,15 @@ export default function WeightIn() {
       {/* Top Bar */}
       <header className="flex items-center justify-between px-5 pt-4 pb-2">
         <span className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">WEIGHTIN</span>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setMineVisible(!mineVisible)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all ${
-              mineVisible
-                ? "bg-[#6DBF67] text-white shadow-sm"
-                : "bg-white border border-[#E4EDE4] text-[#8A8A8A] hover:border-[#6DBF67]/50"
-            }`}
-          >
-            <span className="text-sm">👤</span>
-            <span>MINE</span>
-          </button>
-          <button
-            onClick={() => setSquadVisible(!squadVisible)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all ${
-              squadVisible
-                ? "bg-[#6DBF67] text-white shadow-sm"
-                : "bg-white border border-[#E4EDE4] text-[#8A8A8A] hover:border-[#6DBF67]/50"
-            }`}
-          >
-            <span className="text-sm">👥</span>
-            <span>SQUAD</span>
-          </button>
-        </div>
+        <button 
+          onClick={() => setTodayLogged(!todayLogged)}
+          className="flex items-center gap-1.5"
+        >
+          <span className={`w-2 h-2 rounded-full ${todayLogged ? "bg-[#6DBF67]" : "bg-[#F0A500]"}`} />
+          <span className={`text-[11px] font-semibold tracking-wide ${todayLogged ? "text-[#6DBF67]" : "text-[#F0A500]"}`}>
+            {todayLogged ? "LOGGED" : "LOG NOW"}
+          </span>
+        </button>
       </header>
 
       {/* Hero Section */}
@@ -134,10 +120,10 @@ export default function WeightIn() {
       {/* Tab Content */}
       <div className="flex-1 px-5 pb-4">
         {activeTab === "TODAY" && (
-          <TodayView progress={progress} mineVisible={mineVisible} />
+          <TodayView progress={progress} mineVisible={mineVisible} squadVisible={squadVisible} setMineVisible={setMineVisible} setSquadVisible={setSquadVisible} />
         )}
         {activeTab === "WEEK" && (
-          <WeekView data={weekData} mineVisible={mineVisible} squadVisible={squadVisible} />
+          <WeekView data={weekData} mineVisible={mineVisible} squadVisible={squadVisible} setMineVisible={setMineVisible} setSquadVisible={setSquadVisible} />
         )}
         {activeTab === "MONTH" && (
           <MonthView data={monthData} />
@@ -156,12 +142,12 @@ export default function WeightIn() {
         {/* Stats Cards */}
         <div className="flex gap-3 mt-4">
           <div className="flex-1 bg-white border border-[#E4EDE4] rounded-xl p-4">
-            <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-1">GOAL</p>
+            <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-1">MY GOAL</p>
             <p className="text-[24px] font-bold text-[#141414]">155.0</p>
             <p className="text-[13px] text-[#8A8A8A]">{weightToGo} to go</p>
           </div>
           <div className="flex-1 bg-white border border-[#E4EDE4] rounded-xl p-4">
-            <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-1">ORACLE ETA</p>
+            <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-1">MY FORECAST</p>
             <p className="text-[24px] font-bold text-[#141414]">Aug 14</p>
             <p className="text-[13px] text-[#8A8A8A]">at current pace</p>
           </div>
@@ -183,12 +169,40 @@ export default function WeightIn() {
 }
 
 // Today View Component
-function TodayView({ progress, mineVisible }: { progress: number; mineVisible: boolean }) {
+function TodayView({ progress, mineVisible, squadVisible, setMineVisible, setSquadVisible }: { 
+  progress: number
+  mineVisible: boolean
+  squadVisible: boolean
+  setMineVisible: (val: boolean) => void
+  setSquadVisible: (val: boolean) => void
+}) {
   const stepsProgress = 6240 / 8000
   const caloriesProgress = 340 / 450
 
   return (
     <div>
+      {/* Chart Toggle Buttons */}
+      <div className="flex justify-end gap-3 mb-3">
+        <button 
+          onClick={() => setMineVisible(!mineVisible)}
+          className={`flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+            mineVisible ? "text-[#6DBF67]" : "text-[#8A8A8A]"
+          }`}
+        >
+          <User className="w-4 h-4" />
+          <span>Mine</span>
+        </button>
+        <button 
+          onClick={() => setSquadVisible(!squadVisible)}
+          className={`flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+            squadVisible ? "text-[#6DBF67]" : "text-[#8A8A8A]"
+          }`}
+        >
+          <Users className="w-4 h-4" />
+          <span>Squad</span>
+        </button>
+      </div>
+
       <div className="flex gap-3">
         <div className="flex-1 bg-white border border-[#E4EDE4] rounded-xl p-4">
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-2">STEPS</p>
@@ -217,24 +231,27 @@ function TodayView({ progress, mineVisible }: { progress: number; mineVisible: b
           </div>
         </div>
       </div>
-
-      {/* Mine/Focus Ring indicator */}
-      <div className="flex justify-center mt-6">
-        {mineVisible ? (
-          <div className="w-16 h-16 rounded-full bg-[#6DBF67]/10 flex items-center justify-center">
-            <span className="text-3xl">👤</span>
-          </div>
-        ) : (
-          <div className="w-16 h-16 rounded-full border-2 border-[#6DBF67]" />
-        )}
-      </div>
     </div>
   )
 }
 
 // Week View Component
-function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVisible: boolean; squadVisible: boolean }) {
+function WeekView({ data, mineVisible, squadVisible, setMineVisible, setSquadVisible }: { 
+  data: number[]
+  mineVisible: boolean
+  squadVisible: boolean
+  setMineVisible: (val: boolean) => void
+  setSquadVisible: (val: boolean) => void
+}) {
+  const [mounted, setMounted] = useState(false)
+  const [selectedPoint, setSelectedPoint] = useState<{ day: string; weight: number; x: number; y: number } | null>(null)
+  
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
   const days = ["M", "T", "W", "T", "F", "S", "S"]
+  const fullDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
   // Squad data (partner's weight trend - slightly different pattern)
   const squadData = [173.8, 173.2, 173.5, 172.9, 173.1, 172.6, 172.3]
   
@@ -245,29 +262,110 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
 
   const normalize = (val: number) => ((val - minVal) / (maxVal - minVal)) * 140
 
+  // Generate smooth bezier curve path
+  const generateSmoothPath = (points: number[]) => {
+    if (points.length < 2) return ""
+    
+    const coords = points.map((val, i) => ({
+      x: (i / (points.length - 1)) * 300 + 10,
+      y: 150 - normalize(val)
+    }))
+    
+    let path = `M ${coords[0].x} ${coords[0].y}`
+    
+    for (let i = 0; i < coords.length - 1; i++) {
+      const current = coords[i]
+      const next = coords[i + 1]
+      const prev = coords[i - 1] || current
+      const afterNext = coords[i + 2] || next
+      
+      const cp1x = current.x + (next.x - prev.x) / 6
+      const cp1y = current.y + (next.y - prev.y) / 6
+      const cp2x = next.x - (afterNext.x - current.x) / 6
+      const cp2y = next.y - (afterNext.y - current.y) / 6
+      
+      path += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${next.x} ${next.y}`
+    }
+    
+    return path
+  }
+
+  // Generate gradient fill path
+  const generateFillPath = (points: number[]) => {
+    const linePath = generateSmoothPath(points)
+    const lastX = (points.length - 1) / (points.length - 1) * 300 + 10
+    return `${linePath} L ${lastX} 150 L 10 150 Z`
+  }
+
+  const handlePointClick = (dayIndex: number, weight: number, x: number, y: number) => {
+    setSelectedPoint({ day: fullDays[dayIndex], weight, x, y })
+  }
+
   return (
     <div className="bg-white border border-[#E4EDE4] rounded-xl p-4">
       <div className="flex items-center justify-between mb-3">
         <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">THE TRAIL</p>
+        <div className="flex gap-3">
+          <button 
+            onClick={() => setMineVisible(!mineVisible)}
+            className={`flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+              mineVisible ? "text-[#6DBF67]" : "text-[#8A8A8A]"
+            }`}
+          >
+            <User className="w-4 h-4" />
+            <span>Mine</span>
+          </button>
+          <button 
+            onClick={() => setSquadVisible(!squadVisible)}
+            className={`flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+              squadVisible ? "text-[#6DBF67]" : "text-[#8A8A8A]"
+            }`}
+          >
+            <Users className="w-4 h-4" />
+            <span>Squad</span>
+          </button>
+        </div>
       </div>
       
-      <div className="relative h-40">
+      <div className="relative h-40" onClick={() => setSelectedPoint(null)}>
         {/* Goal line */}
         <div 
           className="absolute left-0 right-0 border-t border-dashed border-[#C8E6C8]"
           style={{ top: `${140 - normalize(goalLine)}px` }}
         />
         
+        {/* Tooltip */}
+        {selectedPoint && (
+          <div 
+            className="absolute z-10 px-3 py-2 rounded-lg bg-white/80 backdrop-blur-md border border-[#E4EDE4] shadow-lg transition-all"
+            style={{ 
+              left: `${Math.min(Math.max(selectedPoint.x / 320 * 100, 15), 85)}%`,
+              top: `${Math.max(selectedPoint.y / 160 * 100 - 25, 5)}%`,
+              transform: 'translateX(-50%)'
+            }}
+          >
+            <p className="text-[10px] text-[#8A8A8A]">{selectedPoint.day}</p>
+            <p className="text-[14px] font-bold text-[#141414]">{selectedPoint.weight.toFixed(1)} lbs</p>
+          </div>
+        )}
+        
         {/* Chart */}
-        <svg className="w-full h-40" viewBox="0 0 320 160" preserveAspectRatio="none">
+        <svg 
+          className={`w-full h-40 transition-opacity duration-500 ${mounted ? 'opacity-100' : 'opacity-0'}`} 
+          viewBox="0 0 320 160" 
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#6DBF67" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#6DBF67" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          
           {/* Squad trend line - shown only when squadVisible */}
           {squadVisible && (
             <path
-              d={squadData.map((val, i) => {
-                const x = (i / (squadData.length - 1)) * 300 + 10
-                const y = 150 - normalize(val)
-                return `${i === 0 ? "M" : "L"} ${x} ${y}`
-              }).join(" ")}
+              d={generateSmoothPath(squadData)}
               fill="none"
               stroke="#6DBF67"
               strokeWidth="2"
@@ -275,6 +373,20 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
               strokeDasharray="6 4"
               strokeLinecap="round"
               strokeLinejoin="round"
+              className={`transition-all duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}
+              style={{ 
+                strokeDashoffset: mounted ? 0 : 1000,
+                transition: 'stroke-dashoffset 1s ease-out, opacity 0.5s ease-out'
+              }}
+            />
+          )}
+          
+          {/* Mine gradient fill - shown only when mineVisible */}
+          {mineVisible && (
+            <path
+              d={generateFillPath(data)}
+              fill="url(#chartGradient)"
+              className={`transition-opacity duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}
             />
           )}
           
@@ -282,16 +394,13 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
           {mineVisible && (
             <>
               <path
-                d={data.map((val, i) => {
-                  const x = (i / (data.length - 1)) * 300 + 10
-                  const y = 150 - normalize(val)
-                  return `${i === 0 ? "M" : "L"} ${x} ${y}`
-                }).join(" ")}
+                d={generateSmoothPath(data)}
                 fill="none"
                 stroke="#6DBF67"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className={`transition-all duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}
               />
               
               {/* Data points for mine */}
@@ -303,8 +412,30 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
                     key={i}
                     cx={x}
                     cy={y}
+                    r="6"
+                    fill="transparent"
+                    className="cursor-pointer"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      handlePointClick(i, val, x, y)
+                    }}
+                  />
+                )
+              })}
+              {data.map((val, i) => {
+                const x = (i / (data.length - 1)) * 300 + 10
+                const y = 150 - normalize(val)
+                return (
+                  <circle
+                    key={`visible-${i}`}
+                    cx={x}
+                    cy={y}
                     r="4"
-                    fill="#CCCCCC"
+                    fill="#FFFFFF"
+                    stroke="#6DBF67"
+                    strokeWidth="2"
+                    className={`transition-all duration-500 ${mounted ? 'opacity-100' : 'opacity-0'}`}
+                    style={{ transitionDelay: `${i * 100}ms` }}
                   />
                 )
               })}
@@ -478,10 +609,10 @@ function GoalSetup({
   showGhostToSquad: boolean
   setShowGhostToSquad: (val: boolean) => void
 }) {
-  const tones: { key: RoastTone; label: string; icon: string }[] = [
-    { key: "SUPPORTIVE", label: "SUPPORTIVE", icon: "🤝" },
-    { key: "BLUNT", label: "BLUNT", icon: "🎯" },
-    { key: "GORDON", label: "GORDON", icon: "👨‍🍳" },
+  const tones: { key: RoastTone; label: string; icon: React.ReactNode }[] = [
+    { key: "SUPPORTIVE", label: "SUPPORTIVE", icon: <Heart className="w-6 h-6" /> },
+    { key: "BLUNT", label: "BLUNT", icon: <Target className="w-6 h-6" /> },
+    { key: "GORDON", label: "GORDON", icon: <Flame className="w-6 h-6" /> },
   ]
 
   const calculatePreview = () => {
@@ -510,7 +641,7 @@ function GoalSetup({
       <div className="flex-1 px-5 pt-6">
         <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-2">SET YOUR GOAL</p>
         <p className="text-[16px] text-[#8A8A8A] leading-relaxed mb-8">
-          This helps the Oracle calculate your ETA and keeps your Ghost moving.
+          This helps calculate your goal date and keeps your progress on track.
         </p>
 
         {/* Input Fields */}
@@ -564,16 +695,16 @@ function GoalSetup({
           </div>
         </div>
 
-        {/* Oracle Preview Card */}
+        {/* Goal Preview Card */}
         <div className="bg-white border border-[#E4EDE4] rounded-xl p-4 mt-8">
-          <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-2">YOUR ORACLE PREVIEW</p>
+          <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-2">YOUR GOAL PREVIEW</p>
           <p className="text-[14px] text-[#141414] leading-relaxed">
             {preview
               ? `At your starting weight, your estimated journey is ${preview.diff} lbs over ${preview.weeks} weeks.`
               : "At your starting weight, your estimated journey is — lbs over — weeks."}
           </p>
           <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#E4EDE4]">
-            <span className="text-[13px] text-[#8A8A8A]">Show your Ghost to your squad?</span>
+            <span className="text-[13px] text-[#8A8A8A]">Visible to Squad</span>
             <button
               onClick={() => setShowGhostToSquad(!showGhostToSquad)}
               className={`w-12 h-6 rounded-full transition-colors ${
@@ -599,11 +730,13 @@ function GoalSetup({
                 onClick={() => setRoastTone(tone.key)}
                 className={`flex-1 py-4 rounded-xl border text-center transition-colors ${
                   roastTone === tone.key
-                    ? "border-[#6DBF67] bg-[#E8F5E8]"
+                    ? "border-[#6DBF67] bg-[#F0FAF0]"
                     : "border-[#E4EDE4] bg-white"
                 }`}
               >
-                <span className="text-2xl block mb-1">{tone.icon}</span>
+                <span className={`flex justify-center mb-1 ${roastTone === tone.key ? "text-[#6DBF67]" : "text-[#8A8A8A]"}`}>
+                  {tone.icon}
+                </span>
                 <span className="text-[10px] font-semibold tracking-[0.1em] text-[#141414]">{tone.label}</span>
               </button>
             ))}
