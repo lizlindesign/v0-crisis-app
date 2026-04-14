@@ -66,7 +66,7 @@ export default function WeightIn() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F3] flex flex-col max-w-md mx-auto">
+    <div className="min-h-screen bg-[#F5F7F5] flex flex-col max-w-md mx-auto">
       {/* Top Bar */}
       <header className="flex items-center justify-between px-5 pt-4 pb-2">
         <span className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">WEIGHTIN</span>
@@ -75,8 +75,8 @@ export default function WeightIn() {
             onClick={() => setMineVisible(!mineVisible)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all ${
               mineVisible
-                ? "bg-[#4A6FA5] text-white shadow-sm"
-                : "bg-white border border-[#E8E8E8] text-[#8A8A8A] hover:border-[#4A6FA5]/50"
+                ? "bg-[#6DBF67] text-white shadow-sm"
+                : "bg-white border border-[#E4EDE4] text-[#8A8A8A] hover:border-[#6DBF67]/50"
             }`}
           >
             <span className="text-sm">👤</span>
@@ -86,8 +86,8 @@ export default function WeightIn() {
             onClick={() => setSquadVisible(!squadVisible)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wide transition-all ${
               squadVisible
-                ? "bg-[#4A6FA5] text-white shadow-sm"
-                : "bg-white border border-[#E8E8E8] text-[#8A8A8A] hover:border-[#4A6FA5]/50"
+                ? "bg-[#6DBF67] text-white shadow-sm"
+                : "bg-white border border-[#E4EDE4] text-[#8A8A8A] hover:border-[#6DBF67]/50"
             }`}
           >
             <span className="text-sm">👥</span>
@@ -103,7 +103,7 @@ export default function WeightIn() {
           <span className="text-[72px] font-bold leading-none text-[#141414]">171.2</span>
           <span className="text-[16px] font-medium text-[#8A8A8A]">LBS</span>
         </div>
-        <p className="text-[14px] text-[#4A6FA5] mt-1 flex items-center gap-1">
+        <p className="text-[14px] text-[#6DBF67] mt-1 flex items-center gap-1">
           <span>↓</span> 0.8 from yesterday
         </p>
         <div className="mt-4">
@@ -114,14 +114,14 @@ export default function WeightIn() {
 
       {/* Time Toggle Tabs */}
       <div className="px-5 mb-4">
-        <div className="flex bg-white rounded-full p-1 border border-[#E8E8E8]">
+        <div className="flex bg-white rounded-full p-1 border border-[#E4EDE4]">
           {tabs.map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`flex-1 py-2 text-[11px] font-semibold tracking-[0.1em] rounded-full transition-colors ${
                 activeTab === tab
-                  ? "bg-[#4A6FA5] text-white"
+                  ? "bg-[#6DBF67] text-white"
                   : "text-[#8A8A8A] hover:text-[#141414]"
               }`}
             >
@@ -147,7 +147,7 @@ export default function WeightIn() {
         )}
 
         {/* Oracle Message */}
-        <div className="bg-white border border-[#E8E8E8] rounded-xl p-4 mt-4">
+        <div className="bg-white border border-[#E4EDE4] rounded-xl p-4 mt-4">
           <p className="text-[13px] text-[#141414] leading-relaxed italic">
             {getOracleMessage(activeTab, progress)}
           </p>
@@ -155,12 +155,12 @@ export default function WeightIn() {
 
         {/* Stats Cards */}
         <div className="flex gap-3 mt-4">
-          <div className="flex-1 bg-white border border-[#E8E8E8] rounded-xl p-4">
+          <div className="flex-1 bg-white border border-[#E4EDE4] rounded-xl p-4">
             <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-1">GOAL</p>
             <p className="text-[24px] font-bold text-[#141414]">155.0</p>
             <p className="text-[13px] text-[#8A8A8A]">{weightToGo} to go</p>
           </div>
-          <div className="flex-1 bg-white border border-[#E8E8E8] rounded-xl p-4">
+          <div className="flex-1 bg-white border border-[#E4EDE4] rounded-xl p-4">
             <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-1">ORACLE ETA</p>
             <p className="text-[24px] font-bold text-[#141414]">Aug 14</p>
             <p className="text-[13px] text-[#8A8A8A]">at current pace</p>
@@ -190,28 +190,28 @@ function TodayView({ progress, mineVisible }: { progress: number; mineVisible: b
   return (
     <div>
       <div className="flex gap-3">
-        <div className="flex-1 bg-white border border-[#E8E8E8] rounded-xl p-4">
+        <div className="flex-1 bg-white border border-[#E4EDE4] rounded-xl p-4">
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-2">STEPS</p>
           <div className="flex items-baseline gap-1">
             <span className="text-[28px] font-bold text-[#141414]">6,240</span>
             <span className="text-[14px] text-[#8A8A8A]">/ 8,000</span>
           </div>
-          <div className="mt-3 h-2 bg-[#E8E8E8] rounded-full overflow-hidden">
+          <div className="mt-3 h-2 bg-[#E4EDE4] rounded-full overflow-hidden">
             <div 
-              className="h-full bg-[#4A6FA5] rounded-full transition-all"
+              className="h-full bg-[#6DBF67] rounded-full transition-all"
               style={{ width: `${stepsProgress * 100}%` }}
             />
           </div>
         </div>
-        <div className="flex-1 bg-white border border-[#E8E8E8] rounded-xl p-4">
+        <div className="flex-1 bg-white border border-[#E4EDE4] rounded-xl p-4">
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-2">CALORIES</p>
           <div className="flex items-baseline gap-1">
             <span className="text-[28px] font-bold text-[#141414]">340</span>
             <span className="text-[14px] text-[#8A8A8A]">/ 450</span>
           </div>
-          <div className="mt-3 h-2 bg-[#E8E8E8] rounded-full overflow-hidden">
+          <div className="mt-3 h-2 bg-[#E4EDE4] rounded-full overflow-hidden">
             <div 
-              className="h-full bg-[#4A6FA5] rounded-full transition-all"
+              className="h-full bg-[#6DBF67] rounded-full transition-all"
               style={{ width: `${caloriesProgress * 100}%` }}
             />
           </div>
@@ -221,11 +221,11 @@ function TodayView({ progress, mineVisible }: { progress: number; mineVisible: b
       {/* Mine/Focus Ring indicator */}
       <div className="flex justify-center mt-6">
         {mineVisible ? (
-          <div className="w-16 h-16 rounded-full bg-[#4A6FA5]/10 flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-[#6DBF67]/10 flex items-center justify-center">
             <span className="text-3xl">👤</span>
           </div>
         ) : (
-          <div className="w-16 h-16 rounded-full border-2 border-[#4A6FA5]" />
+          <div className="w-16 h-16 rounded-full border-2 border-[#6DBF67]" />
         )}
       </div>
     </div>
@@ -246,7 +246,7 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
   const normalize = (val: number) => ((val - minVal) / (maxVal - minVal)) * 140
 
   return (
-    <div className="bg-white border border-[#E8E8E8] rounded-xl p-4">
+    <div className="bg-white border border-[#E4EDE4] rounded-xl p-4">
       <div className="flex items-center justify-between mb-3">
         <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">THE TRAIL</p>
       </div>
@@ -254,7 +254,7 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
       <div className="relative h-40">
         {/* Goal line */}
         <div 
-          className="absolute left-0 right-0 border-t border-dashed border-[#C8D8EE]"
+          className="absolute left-0 right-0 border-t border-dashed border-[#C8E6C8]"
           style={{ top: `${140 - normalize(goalLine)}px` }}
         />
         
@@ -269,7 +269,7 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
                 return `${i === 0 ? "M" : "L"} ${x} ${y}`
               }).join(" ")}
               fill="none"
-              stroke="#4A6FA5"
+              stroke="#6DBF67"
               strokeWidth="2"
               strokeOpacity="0.4"
               strokeDasharray="6 4"
@@ -288,7 +288,7 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
                   return `${i === 0 ? "M" : "L"} ${x} ${y}`
                 }).join(" ")}
                 fill="none"
-                stroke="#4A6FA5"
+                stroke="#6DBF67"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -321,14 +321,14 @@ function WeekView({ data, mineVisible, squadVisible }: { data: number[]; mineVis
       </div>
 
       {/* Week Stats */}
-      <div className="flex justify-between mt-4 pt-4 border-t border-[#E8E8E8]">
+      <div className="flex justify-between mt-4 pt-4 border-t border-[#E4EDE4]">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">7-DAY AVG</p>
           <p className="text-[18px] font-bold text-[#141414]">171.6 lbs</p>
         </div>
         <div className="text-right">
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">ACTIVITY DELTA</p>
-          <p className="text-[18px] font-bold text-[#4A6FA5]">+12%</p>
+          <p className="text-[18px] font-bold text-[#6DBF67]">+12%</p>
         </div>
       </div>
     </div>
@@ -344,11 +344,11 @@ function MonthView({ data }: { data: number[] }) {
   const normalize = (val: number) => ((val - minVal) / (maxVal - minVal)) * 140
 
   return (
-    <div className="bg-white border border-[#E8E8E8] rounded-xl p-4">
+    <div className="bg-white border border-[#E4EDE4] rounded-xl p-4">
       <div className="relative h-40">
         {/* Goal line */}
         <div 
-          className="absolute left-0 right-0 border-t border-dashed border-[#C8D8EE]"
+          className="absolute left-0 right-0 border-t border-dashed border-[#C8E6C8]"
           style={{ top: `${140 - normalize(goalLine)}px` }}
         />
         
@@ -361,7 +361,7 @@ function MonthView({ data }: { data: number[] }) {
               return `${i === 0 ? "M" : "L"} ${x} ${y}`
             }).join(" ")}
             fill="none"
-            stroke="#4A6FA5"
+            stroke="#6DBF67"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -378,14 +378,14 @@ function MonthView({ data }: { data: number[] }) {
       </div>
 
       {/* Month Stats */}
-      <div className="flex justify-between mt-4 pt-4 border-t border-[#E8E8E8]">
+      <div className="flex justify-between mt-4 pt-4 border-t border-[#E4EDE4]">
         <div>
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">30-DAY AVG</p>
           <p className="text-[18px] font-bold text-[#141414]">172.4 lbs</p>
         </div>
         <div className="text-right">
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A]">CHANGE</p>
-          <p className="text-[18px] font-bold text-[#4A6FA5]">-2.8 lbs</p>
+          <p className="text-[18px] font-bold text-[#6DBF67]">-2.8 lbs</p>
         </div>
       </div>
     </div>
@@ -401,7 +401,7 @@ function YearView({ data }: { data: number[] }) {
   const normalize = (val: number) => ((val - minVal) / (maxVal - minVal)) * 140
 
   return (
-    <div className="bg-white border border-[#E8E8E8] rounded-xl p-4">
+    <div className="bg-white border border-[#E4EDE4] rounded-xl p-4">
       <div className="relative h-40">
         {/* Chart */}
         <svg className="w-full h-40" viewBox="0 0 320 160" preserveAspectRatio="none">
@@ -412,7 +412,7 @@ function YearView({ data }: { data: number[] }) {
               return `${i === 0 ? "M" : "L"} ${x} ${y}`
             }).join(" ")}
             fill="none"
-            stroke="#4A6FA5"
+            stroke="#6DBF67"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -428,7 +428,7 @@ function YearView({ data }: { data: number[] }) {
                 cx={x}
                 cy={y}
                 r="6"
-                fill="#4A6FA5"
+                fill="#6DBF67"
                 opacity="0.3"
               />
             )
@@ -444,7 +444,7 @@ function YearView({ data }: { data: number[] }) {
       </div>
 
       {/* Ghost Traveled Card */}
-      <div className="mt-4 pt-4 border-t border-[#E8E8E8]">
+      <div className="mt-4 pt-4 border-t border-[#E4EDE4]">
         <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-1">GHOST TRAVELED</p>
         <p className="text-[32px] font-bold text-[#141414]">16.2 <span className="text-[16px] font-medium text-[#8A8A8A]">lbs since Day 1</span></p>
       </div>
@@ -497,7 +497,7 @@ function GoalSetup({
   const preview = calculatePreview()
 
   return (
-    <div className="min-h-screen bg-[#F5F5F3] flex flex-col max-w-md mx-auto">
+    <div className="min-h-screen bg-[#F5F7F5] flex flex-col max-w-md mx-auto">
       {/* Top Bar */}
       <header className="flex items-center justify-between px-5 pt-4 pb-2">
         <button onClick={onBack} className="p-1">
@@ -515,7 +515,7 @@ function GoalSetup({
 
         {/* Input Fields */}
         <div className="space-y-6">
-          <div className="border-b border-[#E8E8E8] pb-4">
+          <div className="border-b border-[#E4EDE4] pb-4">
             <label className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] block mb-2">
               STARTING WEIGHT
             </label>
@@ -528,7 +528,7 @@ function GoalSetup({
             />
           </div>
 
-          <div className="border-b border-[#E8E8E8] pb-4">
+          <div className="border-b border-[#E4EDE4] pb-4">
             <label className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] block mb-2">
               GOAL WEIGHT
             </label>
@@ -546,14 +546,14 @@ function GoalSetup({
             <label className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] block mb-3">
               UNIT
             </label>
-            <div className="flex bg-white rounded-lg border border-[#E8E8E8] p-1 w-fit">
+            <div className="flex bg-white rounded-lg border border-[#E4EDE4] p-1 w-fit">
               {(["KG", "LBS"] as const).map((u) => (
                 <button
                   key={u}
                   onClick={() => setUnit(u)}
                   className={`px-6 py-2 text-[13px] font-semibold rounded-md transition-colors ${
                     unit === u
-                      ? "bg-[#4A6FA5] text-white"
+                      ? "bg-[#6DBF67] text-white"
                       : "text-[#8A8A8A]"
                   }`}
                 >
@@ -565,19 +565,19 @@ function GoalSetup({
         </div>
 
         {/* Oracle Preview Card */}
-        <div className="bg-white border border-[#E8E8E8] rounded-xl p-4 mt-8">
+        <div className="bg-white border border-[#E4EDE4] rounded-xl p-4 mt-8">
           <p className="text-[11px] font-semibold tracking-[0.15em] text-[#8A8A8A] mb-2">YOUR ORACLE PREVIEW</p>
           <p className="text-[14px] text-[#141414] leading-relaxed">
             {preview
               ? `At your starting weight, your estimated journey is ${preview.diff} lbs over ${preview.weeks} weeks.`
               : "At your starting weight, your estimated journey is — lbs over — weeks."}
           </p>
-          <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#E8E8E8]">
+          <div className="flex items-center justify-between mt-4 pt-4 border-t border-[#E4EDE4]">
             <span className="text-[13px] text-[#8A8A8A]">Show your Ghost to your squad?</span>
             <button
               onClick={() => setShowGhostToSquad(!showGhostToSquad)}
               className={`w-12 h-6 rounded-full transition-colors ${
-                showGhostToSquad ? "bg-[#4A6FA5]" : "bg-[#E8E8E8]"
+                showGhostToSquad ? "bg-[#6DBF67]" : "bg-[#E4EDE4]"
               }`}
             >
               <div
@@ -599,8 +599,8 @@ function GoalSetup({
                 onClick={() => setRoastTone(tone.key)}
                 className={`flex-1 py-4 rounded-xl border text-center transition-colors ${
                   roastTone === tone.key
-                    ? "border-[#4A6FA5] bg-[#EEF3FA]"
-                    : "border-[#E8E8E8] bg-white"
+                    ? "border-[#6DBF67] bg-[#E8F5E8]"
+                    : "border-[#E4EDE4] bg-white"
                 }`}
               >
                 <span className="text-2xl block mb-1">{tone.icon}</span>

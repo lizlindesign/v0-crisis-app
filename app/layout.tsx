@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#F5F5F3",
+  themeColor: "#F5F7F5",
   userScalable: false,
 }
 
@@ -37,8 +37,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-[#F5F5F3]">
-      <body className={`font-sans antialiased bg-[#F5F5F3]`}>
+    <html lang="en" className="bg-[#F5F7F5]">
+      <body className={`font-sans antialiased bg-[#F5F7F5]`}>
         {children}
         <Analytics />
       </body>
