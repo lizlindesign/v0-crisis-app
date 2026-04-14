@@ -357,7 +357,7 @@ function WeekView({ data, mineVisible, squadVisible, setMineVisible, setSquadVis
         >
           <defs>
             <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#6DBF67" stopOpacity="0.2" />
+              <stop offset="0%" stopColor="#6DBF67" stopOpacity="0.33" />
               <stop offset="100%" stopColor="#6DBF67" stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -397,7 +397,7 @@ function WeekView({ data, mineVisible, squadVisible, setMineVisible, setSquadVis
                 d={generateSmoothPath(data)}
                 fill="none"
                 stroke="#6DBF67"
-                strokeWidth="2"
+                strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className={`transition-all duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}
@@ -431,9 +431,7 @@ function WeekView({ data, mineVisible, squadVisible, setMineVisible, setSquadVis
                     cx={x}
                     cy={y}
                     r="4"
-                    fill="#FFFFFF"
-                    stroke="#6DBF67"
-                    strokeWidth="2"
+                    fill="#CCCCCC"
                     className={`transition-all duration-500 ${mounted ? 'opacity-100' : 'opacity-0'}`}
                     style={{ transitionDelay: `${i * 100}ms` }}
                   />
