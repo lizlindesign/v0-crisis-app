@@ -8,7 +8,7 @@ export default function LogoDemo() {
       <div className="max-w-4xl mx-auto space-y-12">
         <header>
           <h1 className="text-3xl font-bold text-[#141414] mb-2">WeightIn Logo</h1>
-          <p className="text-[#8A8A8A]">The Balanced Ghost - A kettlebell that whispers of friendly spirits</p>
+          <p className="text-[#8A8A8A]">Swiss International Style - Bold geometric abstraction with masterful negative space</p>
         </header>
 
         {/* Primary Logo */}
@@ -100,14 +100,15 @@ export default function LogoDemo() {
         <section className="space-y-4">
           <h2 className="text-sm font-semibold tracking-widest text-[#8A8A8A]">DESIGN NOTES</h2>
           <div className="p-6 bg-white rounded-2xl border border-[#E4EDE4] space-y-3">
-            <p className="text-sm text-[#141414]"><strong>The Balanced Ghost</strong></p>
+            <p className="text-sm text-[#141414]"><strong>Swiss International Style</strong></p>
             <ul className="text-sm text-[#8A8A8A] space-y-2">
-              <li>Kettlebell shape doubles as a friendly ghost silhouette</li>
-              <li>Handle curves suggest ghost ears or a rounded head</li>
-              <li>Two oval eyes in negative space create the ghost face</li>
-              <li>Wavy bottom edge hints at a ghost tail / kettlebell base</li>
+              <li>Two thick vertical bars with perfectly round ends</li>
+              <li>Horizontal connector floats between, creating negative space</li>
+              <li>Implies a crossing/balance point without literal connection</li>
+              <li>Perfectly symmetrical, high-end architectural aesthetic</li>
               <li>Scales cleanly from 16px favicon to billboard size</li>
-              <li>Uses app accent color #6DBF67 (fresh green)</li>
+              <li>Single color: #6DBF67 (fresh green) or #141414 (mono)</li>
+              <li>No gradients, no shadows - pure geometric form</li>
             </ul>
           </div>
         </section>
